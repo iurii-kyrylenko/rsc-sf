@@ -9,18 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as CustomScriptDotjsRouteImport } from './routes/customScript[.]js'
-import { Route as AuthRouteRouteImport } from './routes/_auth/route'
+import { Route as WithSfRouteImport } from './routes/with-sf'
+import { Route as WithRscRouteImport } from './routes/with-rsc'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthProtectedRouteImport } from './routes/_auth/protected'
 
-const CustomScriptDotjsRoute = CustomScriptDotjsRouteImport.update({
-  id: '/customScript.js',
-  path: '/customScript.js',
+const WithSfRoute = WithSfRouteImport.update({
+  id: '/with-sf',
+  path: '/with-sf',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRouteRoute = AuthRouteRouteImport.update({
-  id: '/_auth',
+const WithRscRoute = WithRscRouteImport.update({
+  id: '/with-rsc',
+  path: '/with-rsc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -28,57 +28,51 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthProtectedRoute = AuthProtectedRouteImport.update({
-  id: '/protected',
-  path: '/protected',
-  getParentRoute: () => AuthRouteRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/customScript.js': typeof CustomScriptDotjsRoute
-  '/protected': typeof AuthProtectedRoute
+  '/with-rsc': typeof WithRscRoute
+  '/with-sf': typeof WithSfRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/customScript.js': typeof CustomScriptDotjsRoute
-  '/protected': typeof AuthProtectedRoute
+  '/with-rsc': typeof WithRscRoute
+  '/with-sf': typeof WithSfRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_auth': typeof AuthRouteRouteWithChildren
-  '/customScript.js': typeof CustomScriptDotjsRoute
-  '/_auth/protected': typeof AuthProtectedRoute
+  '/with-rsc': typeof WithRscRoute
+  '/with-sf': typeof WithSfRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/customScript.js' | '/protected'
+  fullPaths: '/' | '/with-rsc' | '/with-sf'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/customScript.js' | '/protected'
-  id: '__root__' | '/' | '/_auth' | '/customScript.js' | '/_auth/protected'
+  to: '/' | '/with-rsc' | '/with-sf'
+  id: '__root__' | '/' | '/with-rsc' | '/with-sf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthRouteRoute: typeof AuthRouteRouteWithChildren
-  CustomScriptDotjsRoute: typeof CustomScriptDotjsRoute
+  WithRscRoute: typeof WithRscRoute
+  WithSfRoute: typeof WithSfRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/customScript.js': {
-      id: '/customScript.js'
-      path: '/customScript.js'
-      fullPath: '/customScript.js'
-      preLoaderRoute: typeof CustomScriptDotjsRouteImport
+    '/with-sf': {
+      id: '/with-sf'
+      path: '/with-sf'
+      fullPath: '/with-sf'
+      preLoaderRoute: typeof WithSfRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth': {
-      id: '/_auth'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthRouteRouteImport
+    '/with-rsc': {
+      id: '/with-rsc'
+      path: '/with-rsc'
+      fullPath: '/with-rsc'
+      preLoaderRoute: typeof WithRscRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -88,32 +82,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/protected': {
-      id: '/_auth/protected'
-      path: '/protected'
-      fullPath: '/protected'
-      preLoaderRoute: typeof AuthProtectedRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
   }
 }
 
-interface AuthRouteRouteChildren {
-  AuthProtectedRoute: typeof AuthProtectedRoute
-}
-
-const AuthRouteRouteChildren: AuthRouteRouteChildren = {
-  AuthProtectedRoute: AuthProtectedRoute,
-}
-
-const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
-  AuthRouteRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthRouteRoute: AuthRouteRouteWithChildren,
-  CustomScriptDotjsRoute: CustomScriptDotjsRoute,
+  WithRscRoute: WithRscRoute,
+  WithSfRoute: WithSfRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
