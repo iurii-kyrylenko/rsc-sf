@@ -1,4 +1,5 @@
 # Demonstarate an issue when an RSC in one route is used along with the useServerFn hook in another route.
+[FIXED]
 
 1. ### Install
 npm install
